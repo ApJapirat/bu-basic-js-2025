@@ -47,6 +47,47 @@
 
     <h3>Your solution for assignment</h3>
 
+    <div id="todo-app">
+  <input type="text" id="taskInput" placeholder="Enter new task" />
+  <button id="addBtn">Add</button>
+  <button id="clearBtn">Clear all todos</button>
+  <ul id="todoList"></ul>
+</div>
+
+<script>
+  const input = document.getElementById('taskInput');
+  const list = document.getElementById('todoList');
+  const addBtn = document.getElementById('addBtn');
+  const clearBtn = document.getElementById('clearBtn');
+
+  function addTask() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    const li = document.createElement('li');
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+
+    const span = document.createElement('span');
+    span.textContent = text;
+
+    checkbox.onchange = () => {
+      span.classList.toggle('completed', checkbox.checked);
+    };
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    list.appendChild(li);
+    input.value = '';
+  }
+
+  addBtn.onclick = addTask;
+  clearBtn.onclick = () => (list.innerHTML = '');
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addTask();
+  });
+</script>
+
 </body>
 
 </html>
